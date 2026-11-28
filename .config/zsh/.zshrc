@@ -100,7 +100,7 @@ zstyle ':vcs_info:git:*' formats '%b '
 ###########################
 
 setopt PROMPT_SUBST
-PROMPT='%B%F{white}%n%F{red}@%F{white}%m:[%F{blue}%~%f] %F{green}${vcs_info_msg_0_}%f%F{red}$ %b%F{white}'
+PROMPT='%B%F{white}%n%F{red}@%F{white}%m:[%F{blue}%~%f] %F{46}${vcs_info_msg_0_}%f%F{red}$ %b%F{white}'
 
 
 ###########################
