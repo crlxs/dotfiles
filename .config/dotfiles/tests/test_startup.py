@@ -12,7 +12,7 @@ class StartupTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)
         source = Path(__file__).resolve().parents[3]
-        for name in ('.zshenv', '.config/zsh/.zshenv', '.config/zsh/.zprofile',
+        for name in ('.config/zsh/.zshenv', '.config/zsh/.zprofile',
                      '.config/zsh/.zshrc', '.config/shell/env',
                      '.config/shell/profile', '.config/shell/aliasrc'):
             target = self.home / name
@@ -22,7 +22,9 @@ class StartupTests(unittest.TestCase):
         plugin = self.home / '.local/share/zinit/zinit.git/zinit.zsh'
         plugin.parent.mkdir(parents=True)
         plugin.write_text('zinit() { :; }\n')
-        self.env = dict(HOME=str(self.home), PATH='/usr/bin:/bin', TERM='xterm', USER='test')
+        # Supply ZDOTDIR as Rice does in the system-wide zshenv.
+        self.env = dict(HOME=str(self.home), ZDOTDIR=str(self.home / '.config/zsh'),
+                        PATH='/usr/bin:/bin', TERM='xterm', USER='test')
 
     def shell(self, command, *options):
         return subprocess.run(['zsh', *options, '-c', command], env=self.env,
@@ -57,6 +59,5 @@ class StartupTests(unittest.TestCase):
         self.env['XDG_RUNTIME_DIR'] = str(runtime)
         self.assertEqual(self.shell('print -r -- "$XAUTHORITY"'), str(runtime / 'Xauthority'))
 
-    def test_subshell_with_inherited_zdotdir_reads_relocated_environment(self):
-        self.env['ZDOTDIR'] = str(self.home / '.config/zsh')
+    def test_nonlogin_shell_reads_relocated_environment(self):
         self.assertEqual(self.shell('print -r -- "$ANSIBLE_LOCAL_TEMP"'), str(self.home / '.cache/ansible/tmp'))

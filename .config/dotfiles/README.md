@@ -59,8 +59,14 @@ git --git-dir="$HOME/.local/share/dotfiles" --work-tree="$HOME" commit -m "Updat
 git --git-dir="$HOME/.local/share/dotfiles" --work-tree="$HOME" push origin HEAD
 ```
 
-The root `~/.zshenv` loads the environment from `.config/zsh/.zshenv`; login
-settings live in `.config/zsh/.zprofile`. Global ignore rules live in
+Rice sets `ZDOTDIR` for the desktop user in Debian's `/etc/zsh/zshenv`. Zsh
+loads `~/.config/zsh/.zshenv` for the environment and
+`~/.config/zsh/.zprofile` for login settings. On an existing machine, run
+Rice's updated `common` tasks before updating the dotfiles checkout to this
+revision. For a manual install, set `ZDOTDIR` to
+`${XDG_CONFIG_HOME:-$HOME/.config}/zsh` before Zsh loads user startup files.
+
+Global ignore rules live in
 `~/.config/git/ignore`. Repository documentation lives here, under
 `~/.config/dotfiles/README.md`, rather than creating `~/README.md`.
 
