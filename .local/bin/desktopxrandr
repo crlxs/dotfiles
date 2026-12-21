@@ -1,21 +1,10 @@
 #!/bin/bash
 
-xrandr --output DP-0 --primary --mode 1920x1080 -r 144
-xrandr --output DP-3 --mode 1920x1080 -r 60 --left-of DP-0
-xrandr --output HDMI-0 --mode 1920x1080 -r 60 --right-of DP-0 --rotate right
+# Left to right: XL2411T, ZOWIE XL (primary), GL2460 (portrait).
+# Align the bottom edges by lowering both landscape displays 1920 - 1080 pixels.
+xrandr \
+    --output HDMI-0 --mode 1920x1080 --rate 60  --rotate normal --pos 0x840 \
+    --output DP-2   --mode 1920x1080 --rate 144 --rotate normal --pos 1920x840 --primary \
+    --output DP-1   --mode 1920x1080 --rate 60  --rotate right  --pos 3840x0 || exit 1
 
 fehwallpaper
-
-#						       +--------------+
-#						       |	      |
-#						       |	      |
-#						       |	      |
-#						       |	      |
-#						       |	      |
-#	+--------------------+ +---------------------+ |    HDMI-1    |
-#	|                    | |		     | |              |
-#	|	  	     | |		     | |	      |
-#	|	  DP-3       | |        DP-0 	     | |	      |
-#	|		     | |		     | |	      |
-#	|		     | |		     | |	      |
-#	+--------------------+ +---------------------+ +--------------+
