@@ -15,6 +15,6 @@ fi
 export EDITOR="nvim"
 export TERMINAL="st"
 export TERMINAL_PROG="st"
-export BROWSER="chromium"
+export BROWSER="google-chrome"
 mkdir -p -m 700 "$XDG_STATE_HOME/zsh" "$XDG_STATE_HOME/less" "$XDG_STATE_HOME/vim" \
     "$XDG_STATE_HOME/x11" "$XDG_CACHE_HOME/zsh"
