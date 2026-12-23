@@ -1,6 +1,7 @@
 #!/bin/sh
 xset r rate 200 25
 setxkbmap -layout us -variant intl
+export XCURSOR_SIZE=24
 
 # Desktop mouse, disable acceleration and set speed
 mouse="Logitech USB Receiver"
