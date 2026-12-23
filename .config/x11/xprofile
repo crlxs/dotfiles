@@ -6,7 +6,7 @@ export XCURSOR_SIZE=24
 # Desktop mouse, disable acceleration and set speed
 mouse="Logitech USB Receiver"
 xinput set-prop "$mouse" "libinput Accel Profile Enabled" 0 1 0
-xinput set-prop "$mouse" "libinput Accel Speed" 0.3
+xinput set-prop "$mouse" "libinput Accel Speed" 0.0
 
 
 # Device IDs vary between machines; configure mouse acceleration per device locally.
